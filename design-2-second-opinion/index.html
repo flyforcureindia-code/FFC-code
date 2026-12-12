@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-design="d2-opinion">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Cancer Treatment in India — Free Second Opinion, Best Doctors &amp; Cost | FlyForCure</title>
+<meta name="description" content="Free second opinion from India’s leading hematologists and BMT specialists within 48 hours. Leukemia, lymphoma, myeloma, bone marrow transplant and CAR-T costs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  body { background: var(--white); }
+  /* Minimal landing nav: few exits, one goal */
+  .lp-nav { height: 64px; background: #fff; border-bottom: 1px solid var(--gray-200); }
+  .lp-nav .container { display: flex; align-items: center; height: 100%; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--navy); }
+  .brand i { width: 36px; height: 36px; border-radius: 10px; background: var(--teal); display: grid; place-items: center; color: #fff; font-style: normal; }
+  .brand span { color: var(--ginger); }
+  .lp-nav .right { display: flex; gap: 10px; align-items: center; font-size: .88rem; }
+  .lp-nav .status { display: flex; align-items: center; gap: 8px; color: var(--gray-600); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Sticky sub-header (spec §5 module 1) */
+  .subbar { position: sticky; top: 0; z-index: 90; background: rgba(255,255,255,.97); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gray-200); font-size: .85rem; }
+  .subbar .container { display: flex; align-items: center; gap: 16px; height: 52px; }
+  .crumbs { color: var(--gray-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .crumbs a:hover { color: var(--ginger); }
+  .crumbs b { color: var(--navy); }
+  .subbar .price { margin-left: auto; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .subbar .btn { padding: 8px 16px; font-size: .82rem; }
+
+  /* Hero */
+  .hero { background: radial-gradient(1200px 500px at 85% -10%, rgba(14,165,160,.25), transparent 60%), linear-gradient(160deg, var(--navy-deep), var(--navy) 60%, var(--navy-light)); color: #fff; padding: 64px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: start; }
+  .tbadges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tbadges span { font-size: .78rem; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+  .hero h1 { color: #fff; font-size: clamp(2rem, 4vw, 3.1rem); }
+  .hero .lead { color: rgba(255,255,255,.8); font-size: 1.08rem; max-width: 600px; }
+  .jump { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 30px; }
+  .jump a { padding: 10px 18px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); font-weight: 600; font-size: .88rem; }
+  .jump a:hover { background: rgba(255,255,255,.15); }
+  .why-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 600px; }
+  .why-list div { display: flex; gap: 10px; font-size: .9rem; color: rgba(255,255,255,.85); }
+  .why-list b { color: var(--teal-light); font-size: 1.1rem; }
+  .guide-card { margin-top: 28px; display: flex; gap: 14px; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius-lg); padding: 16px 18px; max-width: 520px; }
+  .guide-card .ico { width: 44px; height: 44px; border-radius: 10px; background: var(--ginger); display: grid; place-items: center; font-weight: 800; }
+  .guide-card small { color: rgba(255,255,255,.6); display: block; }
+
+  /* Second opinion form card */
+  .so-card { background: #fff; color: var(--gray-700); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); overflow: hidden; }
+  .so-head { background: var(--cream); padding: 20px 24px; border-bottom: 1px solid #F8E5D4; }
+  .so-head h2 { font-size: 1.45rem; margin: 0 0 4px; }
+  .so-head p { margin: 0; font-size: .86rem; color: var(--gray-600); }
+  .so-body { padding: 22px 24px 24px; }
+  .so-steps { display: flex; gap: 6px; margin-bottom: 16px; }
+  .so-steps span { flex: 1; height: 4px; border-radius: 4px; background: var(--gray-200); }
+  .so-steps span.on { background: var(--teal); }
+  .so-page { display: none; }
+  .so-page.is-active { display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .doc-faces { display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--gray-500); margin-top: 14px; }
+  .doc-faces .avatars span { border-color: #fff; width: 30px; height: 30px; }
+
+  section { padding: 80px 0; }
+  .sec-head { max-width: 720px; margin-bottom: 36px; }
+  .sec-head.center { text-align: center; margin-inline: auto; }
+  .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+  .sec-head p { color: var(--gray-500); }
+  .kicker { color: var(--teal); font-weight: 700; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+
+  /* Modality selector (spec §5 module 3) */
+  .mod-wrap { display: grid; grid-template-columns: 1fr 380px; gap: 28px; align-items: start; }
+  .mod-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .mod { text-align: left; padding: 18px; border: 2px solid var(--gray-200); border-radius: var(--radius-md); background: #fff; cursor: pointer; transition: all .2s; }
+  .mod:hover { border-color: var(--teal-light); }
+  .mod.is-active { border-color: var(--teal); background: rgba(14,165,160,.05); }
+  .mod b { display: block; color: var(--navy); }
+  .mod small { color: var(--gray-500); }
+  .price-card { position: sticky; top: 72px; background: var(--navy); color: #fff; border-radius: var(--radius-xl); padding: 26px; }
+  .price-card .lbl { font-size: .78rem; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .08em; }
+  .price-card .big { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; margin: 6px 0; }
+  .price-card .vs { font-size: .85rem; color: rgba(255,255,255,.7); }
+  .price-card .vs b { color: var(--teal-light); }
+  .stay-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+  .stay-pills span { font-size: .76rem; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
+
+  /* Doctors */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .doc { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 22px; display: flex; flex-direction: column; transition: all .25s; }
+  .doc:hover { box-shadow: var(--shadow-lg); }
+  .doc-top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .doc-ph { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.1rem; flex: 0 0 60px; }
+  .doc h3 { font-size: 1.05rem; margin: 0; }
+  .doc .t { font-size: .82rem; color: var(--gray-500); }
+  .doc ul { list-style: none; padding: 0; margin: 0 0 16px; font-size: .85rem; display: grid; gap: 5px; flex: 1; }
+  .doc ul li::before { content: '•'; color: var(--teal); margin-right: 8px; }
+  .doc .acts { display: flex; gap: 8px; }
+  .doc .acts .btn { flex: 1; padding: 10px 12px; font-size: .82rem; }
+
+  /* Hospitals */
+  .hosp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .hosp { border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 20px; background: #fff; }
+  .hosp h3 { font-size: 1rem; margin-bottom: 4px; }
+  .hosp p { font-size: .82rem; color: var(--gray-500); margin-bottom: 10px; }
+  .badges { display: flex; gap: 6px; }
+  .badges span { font-size: .68rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: rgba(14,165,160,.1); color: var(--teal-dark); }
+
+  /* Housing showcase (spec §7.A.3) */
+  .housing { background: var(--cream); }
+  .house-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .house-img { border-radius: var(--radius-xl); height: 380px; background-size: cover; background-position: center; box-shadow: var(--shadow-lg); }
+  .house-feats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 24px; }
+  .house-feats div { background: #fff; border-radius: var(--radius-md); padding: 14px; font-size: .88rem; font-weight: 500; color: var(--navy); box-shadow: var(--shadow-sm); }
+
+  /* FAQ + sticky aside */
+  .faq-layout { display: grid; grid-template-columns: 1fr 360px; gap: 36px; align-items: start; }
+  .faq-aside { position: sticky; top: 72px; background: var(--navy); color: #fff; border-radius: var(--radius-xl); padding: 28px; }
+  .faq-aside h3 { color: #fff; font-family: var(--font-display); font-size: 1.5rem; }
+  .faq-aside p { color: rgba(255,255,255,.72); font-size: .9rem; }
+  .faq-aside .btn { margin-top: 10px; }
+
+  .final { background: linear-gradient(120deg, var(--ginger), var(--ginger-dark)); color: #fff; text-align: center; padding: 64px 0; }
+  .final h2 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  .final h2 em { color: var(--navy); }
+  .final p { color: rgba(255,255,255,.9); }
+  footer { background: var(--navy-deep); color: rgba(255,255,255,.6); font-size: .8rem; padding: 28px 0; }
+  footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 1024px) {
+    .hero-grid, .mod-wrap, .faq-layout, .house-grid { grid-template-columns: 1fr; }
+    .doc-grid { grid-template-columns: 1fr 1fr; }
+    .hosp-grid { grid-template-columns: 1fr 1fr; }
+    .price-card, .faq-aside { position: static; }
+  }
+  @media (max-width: 640px) {
+    .doc-grid, .hosp-grid, .mod-tabs, .why-list, .house-feats { grid-template-columns: 1fr; }
+    .crumbs { display: none; }
+    .subbar .price { margin-left: 0; }
+    .lp-nav .status { display: none; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="lp-nav"><div class="container">
+  <a href="#" class="brand"><i>✚</i>Fly<span>ForCure</span></a>
+  <div class="right">
+    <span class="status"><i class="dot" data-ist-dot></i><span data-ist></span></span>
+    <a href="#" class="btn btn--wa" style="padding:9px 16px" data-wa data-wa-ref="nav" data-wa-msg="Hello, I want a free second opinion for blood cancer treatment.">WhatsApp</a>
+  </div>
+</div></nav>
+
+<div class="subbar"><div class="container">
+  <div class="crumbs"><a href="#">Home</a> › <a href="#">Cancer Treatment in India</a> › <a href="#">Hematology</a> › <b>Blood Cancer Treatment</b></div>
+  <div class="price">$3,000 – $45,000+</div>
+  <a href="#cost" class="btn btn--primary">See full costs →</a>
+</div></div>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="tbadges"><span>✓ JCI &amp; NABH hospitals</span><span>✓ 1,200+ transplants by our partner teams</span><span>✓ Free for patients</span></div>
+      <h1>Blood Cancer Treatment in India — <em>Free Second Opinion</em> from Top Hematologists</h1>
+      <p class="lead">Leukemia, lymphoma, myeloma, bone marrow transplant and CAR-T. Send your reports and get written treatment plans and costs from 2–3 leading hospitals within 48 hours.</p>
+      <div class="jump"><a href="#doctors">Doctors ↓</a><a href="#hospitals">Hospitals ↓</a><a href="#cost">Cost →</a></div>
+      <div class="why-list">
+        <div><b>48h</b>Specialist opinions from 2–3 hospitals</div>
+        <div><b>60–80%</b>Lower cost than US / Europe</div>
+        <div><b>HEPA</b>Isolation BMT units</div>
+        <div><b>عربي</b>Arabic &amp; French interpreters</div>
+      </div>
+      <a class="guide-card" href="#"><span class="ico">i</span><span><b>All About Blood Cancer</b><small>Types, stages and treatment options explained — 12 min read</small></span></a>
+    </div>
+
+    <div class="so-card" id="opinion">
+      <div class="so-head"><h2>Get your <em>free</em> second opinion</h2><p>Reviewed by senior hematologists. No cost, no obligation.</p></div>
+      <div class="so-body">
+        <div class="so-steps"><span class="on"></span><span></span><span></span></div>
+        <form data-lead-form="d2-second-opinion" novalidate id="soForm">
+          <div class="so-page is-active" data-p="0">
+            <div class="field"><label>Diagnosis</label>
+              <select class="select" name="condition" required>
+                <option value="">Select diagnosis</option><option>Acute Myeloid Leukemia (AML)</option><option>Acute Lymphoblastic Leukemia (ALL)</option><option>Chronic Myeloid Leukemia (CML)</option><option>Chronic Lymphocytic Leukemia (CLL)</option><option>Hodgkin Lymphoma</option><option>Non-Hodgkin Lymphoma</option><option>Multiple Myeloma</option><option>Aplastic Anaemia</option><option>Thalassemia</option><option>MDS</option><option>Not diagnosed yet / suspected</option>
+              </select></div>
+            <div class="field"><label>What has the doctor advised?</label>
+              <select class="select" name="advised"><option>Not sure yet</option><option>Chemotherapy</option><option>Bone marrow transplant</option><option>CAR-T therapy</option><option>Targeted / oral therapy</option><option>Relapse — need new plan</option></select></div>
+            <div class="two"><div class="field"><label>Patient age</label><input class="input" name="age" type="number" min="0" max="110" required placeholder="e.g. 34"></div>
+              <div class="field"><label>Has a sibling donor?</label><select class="select" name="donor"><option>Don’t know</option><option>Yes</option><option>No</option></select></div></div>
+            <button type="button" class="btn btn--primary btn--block btn--large" data-next>Continue →</button>
+          </div>
+          <div class="so-page" data-p="1">
+            <label class="upload"><span data-ico="upload"></span><span data-file-label>Upload reports (biopsy, bone marrow, CBC, PET-CT)</span><input type="file" name="reports" multiple accept=".pdf,image/*"></label>
+            <p style="font-size:.8rem;color:var(--gray-500);margin:10px 0 16px">Phone photos are fine. No reports yet? Skip this — your counsellor will tell you which tests matter.</p>
+            <div style="display:flex;gap:10px"><button type="button" class="btn btn--ghost" data-prev>Back</button><button type="button" class="btn btn--primary" style="flex:1" data-next>Continue →</button></div>
+          </div>
+          <div class="so-page" data-p="2">
+            <div class="field"><label>Patient’s full name</label><input class="input" name="name" required placeholder="As on passport"></div>
+            <div class="field"><label>Country</label><select class="select" name="country" required data-country-select></select></div>
+            <div class="field"><label>WhatsApp number</label><div class="phone-row"><input class="input" name="dial" required placeholder="+code"><input class="input" name="phone" type="tel" required placeholder="Number"></div></div>
+            <label style="display:flex;gap:8px;font-size:.8rem;margin-bottom:14px"><input type="checkbox" name="consent" required> I agree to share my reports with partner hospitals for an opinion.</label>
+            <div style="display:flex;gap:10px"><button type="button" class="btn btn--ghost" data-prev>Back</button><button type="submit" class="btn btn--primary" style="flex:1">Get My Free Opinion</button></div>
+            <div data-privacy></div>
+          </div>
+        </form>
+        <div class="doc-faces"><div class="avatars" id="docFaces"></div><span>6 hematologists reviewing cases this week</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="cost">
+  <div class="container">
+    <div class="sec-head"><span class="kicker">Treatment Cost</span><h2>Choose a treatment type to see the <em>price range</em></h2><p>Package costs at accredited hospitals in India. Your exact cost depends on the stage, protocol and donor type.</p></div>
+    <div class="mod-wrap">
+      <div class="mod-tabs" id="modTabs"></div>
+      <aside class="price-card" id="priceCard"></aside>
+    </div>
+    <div class="disclaimer" style="margin-top:24px"><b>Billed on actuals, not included above:</b> targeted drugs and immunotherapy, HLA typing, unrelated donor registry fees, extra ICU days and management of complications. Your written quote lists these separately.</div>
+  </div>
+</section>
+
+<section id="doctors" style="background:var(--gray-50)">
+  <div class="container">
+    <div class="sec-head"><span class="kicker">Specialist Doctors</span><h2>Hematologists who will <em>review your case</em></h2></div>
+    <div class="filters" id="docFilters"></div>
+    <div class="doc-grid" id="docGrid"></div>
+    <p style="font-size:.78rem;color:var(--gray-400);margin-top:16px">Doctor names shown are placeholders for this design. Replace with verified, consenting specialists.</p>
+  </div>
+</section>
+
+<section id="hospitals">
+  <div class="container">
+    <div class="sec-head"><span class="kicker">Accredited Hospitals</span><h2>BMT centres with <em>HEPA-filtered</em> units</h2></div>
+    <div class="filters" id="hospFilters"></div>
+    <div class="hosp-grid" id="hospGrid"></div>
+  </div>
+</section>
+
+<section class="housing">
+  <div class="container house-grid">
+    <div class="house-img" style="background-image:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1200&q=70')" role="img" aria-label="Clean serviced apartment"></div>
+    <div>
+      <span class="kicker">60–90 day stays</span>
+      <h2>A clean, safe home near the hospital for the <em>whole</em> transplant</h2>
+      <p>Bone marrow transplant patients stay 2–3 months. We arrange vetted apartments that meet post-transplant hygiene rules.</p>
+      <div class="house-feats"><div>Within 2 km of the hospital</div><div>Halal kitchen &amp; Arabic-speaking hosts</div><div>Deep-cleaned, air-purified rooms</div><div>From ~$40 per night</div></div>
+      <a href="#" class="btn btn--teal" data-open-chat data-condition="BMT housing">Ask about housing options</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="sec-head center"><span class="kicker">Patient Stories</span><h2>Families who got a <em>second opinion</em> first</h2></div>
+    <div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px" id="revTrack"></div>
+  </div>
+</section>
+
+<section style="background:var(--gray-50)">
+  <div class="container faq-layout">
+    <div><div class="sec-head"><span class="kicker">FAQ</span><h2>Blood cancer treatment <em>questions</em></h2></div><div id="faq"></div></div>
+    <aside class="faq-aside">
+      <h3>Still have questions?</h3>
+      <p>Your counsellor can explain your reports in Arabic, French or English and arrange a video call with a hematologist.</p>
+      <a href="#" class="btn btn--primary btn--block" data-open-chat data-condition="Blood Cancer">Chat with your counsellor — free</a>
+      <a href="../design-3-cost-calculator/index.html?t=blood-cancer" class="btn btn--white btn--block">Calculate Treatment Cost</a>
+      <a href="#" class="btn btn--wa btn--block" data-wa data-wa-ref="faq" data-wa-msg="Hello, I have questions about blood cancer treatment in India.">WhatsApp us</a>
+    </aside>
+  </div>
+</section>
+
+<section class="final">
+  <div class="container">
+    <h2>A second opinion can change the plan. <em>It’s free.</em></h2>
+    <p>Most families receive written opinions from 2–3 hospitals within 48 hours.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+      <a href="#opinion" class="btn btn--white btn--large">Get My Free Opinion</a>
+      <a href="#" class="btn btn--wa btn--large" data-wa data-wa-ref="final" data-wa-msg="Hello, I want to send reports for a free blood cancer second opinion.">Send reports on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container">
+  <span>© 2026 FlyForCure. Non-clinical patient facilitator. Information on this page is not medical advice.</span>
+  <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Disclaimer</a> · <a href="#">Editorial Policy</a></span>
+</div></footer>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/ffc.js"></script>
+<script>
+(function () {
+  const { D, $, $$, esc, range, usd, ICON } = FFC;
+  const colors = ['#F26522', '#0EA5A0', '#13315C', '#D9531E', '#0C918C', '#6366F1'];
+  $$('[data-ico]').forEach((n) => { n.outerHTML = ICON[n.dataset.ico]; });
+  $('[data-privacy]').innerHTML = FFC.privacyNote();
+  $('[data-country-select]').innerHTML = FFC.countryOptions();
+  $('#docFaces').innerHTML = D.doctors.slice(0, 5).map((d, i) => `<span style="background:${colors[i]}">${d.name.split(' ').slice(1).map((x) => x[0]).join('')}</span>`).join('');
+
+  // Multi-step form: validate the visible page before moving on
+  const form = $('#soForm'), pages = $$('.so-page', form), bars = $$('.so-steps span');
+  let p = 0;
+  function show(n) { p = n; pages.forEach((x, i) => x.classList.toggle('is-active', i === n)); bars.forEach((b, i) => b.classList.toggle('on', i <= n)); }
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-next]')) {
+      const bad = $$('[required]', pages[p]).filter((i) => !i.value.trim());
+      $$('[required]', pages[p]).forEach((i) => i.classList.toggle('is-invalid', !i.value.trim()));
+      if (!bad.length) show(p + 1);
+    }
+    if (e.target.closest('[data-prev]')) show(p - 1);
+  });
+
+  // Modality selector
+  const bc = FFC.treatment('blood-cancer');
+  $('#modTabs').innerHTML = bc.variants.map((v, i) => `<button type="button" class="mod ${i === 3 ? 'is-active' : ''}" data-v="${v.id}"><b>${esc(v.name)}</b><small>${range(v.lo, v.hi)} · ~${v.pre + v.hosp + v.post} days in India</small></button>`).join('');
+  function drawPrice(id) {
+    const v = bc.variants.find((x) => x.id === id);
+    const save = Math.round((1 - v.hi / bc.west) * 100);
+    $('#priceCard').innerHTML = `<div class="lbl">Approximate hospital package</div>
+      <div class="big">${range(v.lo, v.hi)}</div>
+      <div class="vs">${esc(v.name)} · <b>~${save}% less</b> than the US average</div>
+      <div class="stay-pills"><span>~${v.pre} days pre-procedure</span><span>~${v.hosp} days in hospital</span><span>~${v.post} days post-care</span><span>Total ~${v.pre + v.hosp + v.post} days</span></div>
+      <a class="btn btn--wa btn--block" target="_blank" rel="noopener" href="${FFC.waLink('Hello, I want an exact quote for ' + v.name + ' (blood cancer). I can send my reports.', 'modality-' + v.id)}">${ICON.wa} Send your reports for an exact quote</a>
+      <a href="../design-3-cost-calculator/index.html?t=blood-cancer&v=${v.id}" class="btn btn--outline btn--block" style="margin-top:10px">Add flights, visa &amp; stay →</a>`;
+  }
+  $('#modTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('.mod'); if (!b) return;
+    $$('.mod').forEach((x) => x.classList.toggle('is-active', x === b));
+    drawPrice(b.dataset.v);
+  });
+  drawPrice('auto');
+
+  // City filters (spec §6.2: active pill gets white text, defined in base.css)
+  function filterUI(el, items, key, draw) {
+    const counts = D.cities.map((c) => [c, items.filter((x) => x[key].includes(c)).length]).filter(([, n]) => n);
+    el.innerHTML = `<button class="pill is-active" data-c="">All Cities (${items.length})</button>` + counts.map(([c, n]) => `<button class="pill" data-c="${c}">${c} (${n})</button>`).join('');
+    el.addEventListener('click', (e) => { const b = e.target.closest('.pill'); if (!b) return; $$('.pill', el).forEach((x) => x.classList.toggle('is-active', x === b)); draw(b.dataset.c); });
+    draw('');
+  }
+  filterUI($('#docFilters'), D.doctors, 'city', (c) => {
+    $('#docGrid').innerHTML = D.doctors.filter((d) => !c || d.city === c).map((d, i) => `
+      <article class="doc"><div class="doc-top"><span class="doc-ph" style="background:${colors[i % colors.length]}">${d.name.split(' ').slice(1).map((x) => x[0]).join('')}</span>
+        <div><h3>${esc(d.name)}</h3><div class="t">${esc(d.title)}</div></div></div>
+        <ul><li>${esc(d.quals)}</li><li>${d.exp} years experience · ${esc(d.city)}</li><li>${esc(d.transplants)}</li><li>Speaks ${esc(d.langs)}</li></ul>
+        <div class="acts"><a href="#" class="btn btn--ghost">View Profile</a><a href="#" class="btn btn--primary" data-open-chat data-condition="Opinion from ${esc(d.name)}">Get Opinion</a></div></article>`).join('');
+  });
+  const hosp = D.hospitals.map((h) => Object.assign({}, h, { cityKey: h.city === 'Pan-India' ? D.cities.join(',') : h.city }));
+  filterUI($('#hospFilters'), hosp, 'cityKey', (c) => {
+    $('#hospGrid').innerHTML = hosp.filter((h) => !c || h.cityKey.includes(c)).map((h) => `
+      <article class="hosp"><h3>${esc(h.name)}</h3><p>${h.type === 'single' ? h.beds + ' beds · Est. ' + h.est : esc(h.count)} · ${esc(h.city)}</p>
+        <div class="badges">${h.badges.map((b) => `<span>${b}</span>`).join('')}</div>
+        <a href="#" data-open-chat data-condition="Blood cancer at ${esc(h.name)}" style="display:inline-block;margin-top:12px;color:var(--ginger);font-weight:600;font-size:.85rem">Get a quote from this hospital →</a></article>`).join('');
+  });
+
+  $('#revTrack').innerHTML = D.reviews.map(FFC.reviewCard).join('');
+  FFC.renderFaqs($('#faq'), [
+    { q: 'How much does a bone marrow transplant cost in India?', a: 'Autologous BMT usually costs $15,000–$22,000 and allogeneic sibling BMT $25,000–$35,000 at accredited hospitals. Haploidentical transplants cost more. Your written quote will separate drugs and donor costs.' },
+    { q: 'How long will we need to stay in India?', a: 'Chemotherapy cycles need 3–6 weeks per visit. A bone marrow transplant typically needs 60–90 days in India including recovery near the hospital.' },
+    { q: 'Can my sibling be tested as a donor before we travel?', a: 'Yes. We can arrange HLA typing samples through partner labs in several countries, or test the sibling on arrival.' },
+    { q: 'Is CAR-T therapy available in India?', a: 'Yes. India has approved CAR-T options for certain relapsed leukemias and lymphomas at a fraction of Western prices. A hematologist will check eligibility from your reports.' },
+    { q: 'What reports do you need for a second opinion?', a: 'Biopsy or bone marrow report, recent CBC, PET-CT or scans, and any treatment summary. Phone photos are acceptable.' }
+  ]);
+  FFC.init();
+})();
+</script>
+</body>
+</html>

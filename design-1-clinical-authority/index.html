@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-design="d1-authority">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyForCure — Advanced Medical Treatment in India | Free Specialist Opinion</title>
+<meta name="description" content="Send your reports and get a free specialist opinion and cost estimate from JCI & NABH accredited hospitals in India. One coordinator from first enquiry to home.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  /* Top utility bar */
+  .topbar { background: var(--navy-deep); color: rgba(255,255,255,.75); font-size: .8rem; height: 35px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .topbar .container { display: flex; justify-content: space-between; align-items: center; height: 100%; }
+  .topbar a:hover { color: #fff; }
+  .topbar .left { display: flex; gap: 20px; align-items: center; }
+  .topbar .socials { display: flex; gap: 14px; }
+  .topbar .socials a { opacity: .7; font-weight: 600; }
+  .ist-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+
+  /* Navbar */
+  #mainNav { position: sticky; top: 0; z-index: 100; height: 72px; background: rgba(255,255,255,.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray-200); transition: box-shadow .25s; }
+  #mainNav.scrolled { box-shadow: var(--shadow-md); }
+  #mainNav .container { display: flex; align-items: center; height: 100%; gap: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; color: var(--navy); }
+  .brand-icon { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--ginger), var(--ginger-light)); display: grid; place-items: center; color: #fff; font-size: 1.1rem; }
+  .brand span { color: var(--ginger); }
+  .nav-links { display: flex; gap: 22px; margin-left: auto; font-weight: 500; font-size: .9rem; color: var(--gray-700); }
+  .nav-links a:hover, .nav-links a.hl { color: var(--ginger); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .lang { position: relative; }
+  .lang button { background: none; border: 1px solid var(--gray-200); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 600; font-size: .82rem; }
+  .lang ul { position: absolute; right: 0; top: 110%; background: #fff; border-radius: 10px; box-shadow: var(--shadow-lg); list-style: none; margin: 0; padding: 6px; min-width: 140px; display: none; }
+  .lang.open ul { display: block; }
+  .lang li a { display: block; padding: 8px 12px; border-radius: 6px; font-size: .88rem; }
+  .lang li a:hover { background: var(--gray-100); }
+  .burger { display: none; background: none; border: 0; font-size: 1.5rem; cursor: pointer; color: var(--navy); }
+
+  /* Hero carousel */
+  .hero { position: relative; min-height: 640px; color: #fff; overflow: hidden; background: var(--navy); }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; background-size: cover; background-position: center; }
+  .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(7,26,51,.94) 0%, rgba(11,37,69,.82) 45%, rgba(11,37,69,.35) 100%); }
+  .slide.is-active { opacity: 1; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; animation: orbFloat 12s ease-in-out infinite; z-index: 1; }
+  .orb.o1 { width: 340px; height: 340px; background: var(--ginger); top: -80px; right: 10%; }
+  .orb.o2 { width: 280px; height: 280px; background: var(--teal); bottom: -60px; right: 35%; animation-delay: -6s; }
+  @keyframes orbFloat { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px,-30px); } }
+  .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; padding: 72px 0 140px; min-height: 640px; }
+  .hero .eyebrow { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); }
+  .hero h1 { color: #fff; font-size: clamp(2.2rem, 4.4vw, 3.4rem); margin: 18px 0 16px; }
+  .hero-copy p { font-size: 1.08rem; color: rgba(255,255,255,.82); max-width: 560px; }
+  .hero-text { display: none; }
+  .hero-text.is-active { display: block; animation: fadeUp .6s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .hero-dots { display: flex; gap: 8px; margin-top: 28px; align-items: center; }
+  .hero-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: rgba(255,255,255,.3); cursor: pointer; padding: 0; }
+  .hero-dots button.is-active { background: var(--ginger); width: 28px; border-radius: 6px; }
+  #heroProgress { height: 3px; background: rgba(255,255,255,.12); width: 140px; margin-left: 12px; border-radius: 3px; overflow: hidden; }
+  #heroProgress i { display: block; height: 100%; background: var(--ginger); width: 0; }
+  /* Hero quick lead card */
+  .hero-card { background: #fff; color: var(--gray-700); border-radius: var(--radius-xl); padding: 26px; box-shadow: var(--shadow-xl); }
+  .hero-card h3 { font-family: var(--font-display); font-size: 1.35rem; }
+  .hero-card .sub { font-size: .86rem; color: var(--gray-500); margin-bottom: 16px; }
+  .stats { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; }
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(255,255,255,.07); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); border-bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .stat { padding: 22px; text-align: center; border-right: 1px solid rgba(255,255,255,.08); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-family: var(--font-display); font-size: 1.9rem; color: #fff; }
+  .stat small { color: rgba(255,255,255,.65); font-size: .82rem; }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+  .sec-head h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+  .sec-head p { color: var(--gray-500); }
+  .kicker { color: var(--teal); font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 10px; }
+
+  .proof { background: var(--navy); color: #fff; padding: 18px 0; }
+  .proof .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .88rem; font-weight: 500; }
+  .proof span { display: flex; align-items: center; gap: 8px; }
+  .proof span::before { content: '✓'; width: 20px; height: 20px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; font-size: .7rem; }
+  .dest { background: var(--cream); padding: 16px 0; font-size: .92rem; color: var(--navy); }
+  .dest .container { display: flex; align-items: center; gap: 12px; justify-content: center; }
+
+  /* Treatments carousel */
+  .track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; scrollbar-width: thin; }
+  .ftx-card { flex: 0 0 260px; scroll-snap-align: start; background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); overflow: hidden; transition: all .25s; display: flex; flex-direction: column; }
+  .ftx-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .ftx-img { height: 132px; background-size: cover; background-position: center; position: relative; }
+  .ftx-rank { position: absolute; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 8px; background: var(--ginger); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .85rem; }
+  .ftx-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+  .ftx-tag { font-size: .72rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; }
+  .ftx-body h3 { font-size: 1.05rem; margin: 6px 0; }
+  .ftx-body p { font-size: .85rem; color: var(--gray-500); flex: 1; }
+  .ftx-price { font-weight: 700; color: var(--navy); font-size: .95rem; }
+  .ftx-price small { font-weight: 400; color: var(--gray-500); }
+  .ftx-link { color: var(--ginger); font-weight: 600; font-size: .88rem; margin-top: 8px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+  .search-pill { display: flex; justify-content: center; margin-top: 18px; }
+  .search-pill button { background: var(--gray-100); border: 0; padding: 12px 22px; border-radius: 999px; cursor: pointer; font-weight: 500; color: var(--navy); }
+  .search-pill button b { color: var(--ginger); }
+
+  /* Specialties grid */
+  .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .spec { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border: 1px solid var(--gray-200); border-radius: var(--radius-md); background: #fff; font-weight: 600; color: var(--navy); cursor: pointer; transition: all .2s; }
+  .spec:hover { border-color: var(--ginger); color: var(--ginger); }
+  .spec.hidden { display: none; }
+  .more-btn { display: block; margin: 22px auto 0; }
+
+  /* Hospitals */
+  .hosp-card { flex: 0 0 280px; scroll-snap-align: start; background: #fff; border-radius: var(--radius-lg); padding: 22px; border: 1px solid var(--gray-200); transition: all .25s; }
+  .hosp-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+  .hosp-type { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--gray-500); }
+  .hosp-card h3 { font-size: 1.1rem; margin: 8px 0 4px; }
+  .hosp-meta { font-size: .85rem; color: var(--gray-500); margin-bottom: 12px; }
+  .badges { display: flex; gap: 6px; margin-bottom: 14px; }
+  .badges span { font-size: .7rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: rgba(14,165,160,.1); color: var(--teal-dark); }
+
+  /* Countries */
+  .country-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .country-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 18px 12px; text-align: center; font-weight: 600; color: var(--navy); transition: all .2s; cursor: pointer; }
+  .country-card:hover { border-color: var(--teal); box-shadow: var(--shadow-md); }
+  .country-card .flag { width: 40px; height: 28px; margin: 0 auto 10px; }
+  .country-card small { display: block; font-weight: 400; color: var(--gray-500); font-size: .75rem; }
+  .visa-banner { margin-top: 28px; background: linear-gradient(110deg, var(--navy), var(--navy-light)); color: #fff; border-radius: var(--radius-xl); padding: 32px 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .visa-banner h3 { color: #fff; font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 4px; }
+  .visa-banner p { color: rgba(255,255,255,.7); margin: 0; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; position: relative; }
+  .steps::before { content: ''; position: absolute; top: 28px; left: 8%; right: 8%; height: 2px; background: repeating-linear-gradient(90deg, var(--gray-300) 0 8px, transparent 8px 16px); }
+  .step { text-align: center; position: relative; }
+  .step-num { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.2rem; margin: 0 auto 14px; box-shadow: 0 0 0 6px #fff; }
+  .step h4 { font-size: .98rem; margin-bottom: 6px; }
+  .step p { font-size: .82rem; color: var(--gray-500); }
+
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .trust-card { background: #fff; border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); }
+  .trust-ico { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 14px; }
+  .trust-card h4 { font-size: 1.05rem; }
+  .trust-card p { font-size: .88rem; color: var(--gray-500); margin: 0; }
+
+  .rev-head { display: flex; justify-content: center; align-items: center; gap: 10px; font-family: var(--font-reviews); margin-bottom: 26px; color: #202124; }
+  .rev-head b { font-size: 1.4rem; }
+
+  .faq-wrap { max-width: 820px; margin: 0 auto; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .blog-card { background: #fff; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--gray-200); transition: all .25s; }
+  .blog-card:hover { transform: translateY(-4px); border-color: var(--ginger); }
+  .blog-img { height: 180px; background-size: cover; background-position: center; }
+  .blog-body { padding: 20px; }
+  .blog-body small { color: var(--teal); font-weight: 700; text-transform: uppercase; font-size: .72rem; letter-spacing: .06em; }
+  .blog-body h3 { font-size: 1.08rem; margin: 8px 0; }
+
+  /* Pre-footer CTA */
+  .cta-card { background: linear-gradient(120deg, var(--navy-deep), var(--navy-light)); border-radius: var(--radius-2xl); color: #fff; padding: 48px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; position: relative; overflow: hidden; }
+  .cta-card h2 { color: #fff; font-size: 2.2rem; }
+  .ist-banner { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.08); padding: 8px 14px; border-radius: 999px; font-size: .85rem; margin-bottom: 18px; }
+  .cta-card .avatars span { width: 42px; height: 42px; border-color: var(--navy); }
+  .cta-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+  .cta-list li { display: flex; gap: 10px; color: rgba(255,255,255,.85); font-size: .92rem; }
+  .cta-list li::before { content: '✓'; color: var(--teal-light); font-weight: 700; }
+  .trust-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .trust-pills span { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.08); font-size: .78rem; }
+
+  footer { background: var(--navy-deep); color: rgba(255,255,255,.65); padding: 64px 0 28px; font-size: .88rem; }
+  .foot-grid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
+  footer h5 { color: #fff; font-size: .9rem; margin: 0 0 14px; }
+  footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  footer a:hover { color: #fff; }
+  .foot-badges { display: flex; gap: 10px; margin: 32px 0 22px; flex-wrap: wrap; }
+  .foot-badges span { border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px 14px; font-weight: 600; color: #fff; font-size: .8rem; }
+  .legal { border-top: 1px solid rgba(255,255,255,.08); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .78rem; }
+
+  @media (max-width: 1080px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: #fff; padding: 20px; box-shadow: var(--shadow-lg); }
+    .burger { display: block; margin-left: auto; }
+    .hero-inner { grid-template-columns: 1fr; padding-bottom: 200px; }
+    .steps { grid-template-columns: repeat(3, 1fr); row-gap: 32px; }
+    .steps::before { display: none; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .country-grid { grid-template-columns: repeat(3, 1fr); }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .cta-card { grid-template-columns: 1fr; padding: 32px; }
+  }
+  @media (max-width: 640px) {
+    .topbar .socials, .topbar .email { display: none; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat b { font-size: 1.4rem; }
+    .spec-grid, .blog-grid, .trust-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .country-grid { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 56px 0; }
+    .nav-right .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a class="email" href="mailto:care@flyforcure.com">care@flyforcure.com</a>
+      <a href="#" data-open-chat>Chat with us</a>
+      <span><i class="ist-dot" data-ist-dot></i><span data-ist></span></span>
+    </div>
+    <div class="socials" aria-label="Social links">
+      <a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="X">X</a><a href="#" aria-label="LinkedIn">In</a><a href="#" aria-label="YouTube">Yt</a>
+    </div>
+  </div>
+</div>
+
+<nav id="mainNav">
+  <div class="container">
+    <a href="#" class="brand"><span class="brand-icon">✚</span>Fly<span>ForCure</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#">Home</a><a href="#trust">About Us</a><a href="#how">How We Help</a><a href="#treatments">Cost of Treatment</a><a href="#treatments" class="hl">Cancer &amp; BMT</a><a href="#reviews">Reviews</a><a href="#blog">Blog</a><a href="#cta">Contact Us</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" id="lang"><button type="button" aria-haspopup="true">EN ▾</button>
+        <ul><li><a href="#">English</a></li><li><a href="#" lang="ar">العربية</a></li><li><a href="#" lang="fr">Français</a></li><li><a href="#" lang="ru">Русский</a></li><li><a href="#" lang="pt">Português</a></li></ul>
+      </div>
+      <a href="#hero-form" class="btn btn--primary">Free Opinion</a>
+      <button class="burger" type="button" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="slide is-active" style="background-image:url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1800&q=70')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1800&q=70')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1800&q=70')"></div>
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">● Trusted by international patients from 80+ countries</span>
+      <div class="hero-text is-active">
+        <h1>Advanced Medical Treatment in <em>India</em></h1>
+        <p>Send your reports and get a specialist opinion from an accredited hospital before you commit to anything.</p>
+      </div>
+      <div class="hero-text">
+        <h1>Your Medical Team Is Ready. So Are Your <em>Savings.</em></h1>
+        <p>The same procedures, the same international accreditations, typically 60–80% less than the US or Europe.</p>
+      </div>
+      <div class="hero-text">
+        <h1>Guided <em>1:1</em> from First Enquiry to Home</h1>
+        <p>One coordinator handles your visa, hospital, stay and follow-up. Free for patients, always.</p>
+      </div>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn--primary btn--large" data-open-chat>Talk to a Counsellor</a>
+        <a href="#how" class="btn btn--outline btn--large">How We Help</a>
+      </div>
+      <div class="hero-dots" id="heroDots"><button class="is-active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><div id="heroProgress"><i></i></div></div>
+    </div>
+
+    <div class="hero-card" id="hero-form">
+      <h3>Get a <em>free</em> specialist opinion</h3>
+      <p class="sub">Written plans and costs from 2–3 hospitals within 48 hours.</p>
+      <form data-lead-form="d1-hero" novalidate>
+        <div class="field"><input class="input" name="name" placeholder="Patient’s full name" required aria-label="Patient’s full name"></div>
+        <div class="field"><select class="select" name="country" required aria-label="Country" data-country-select></select></div>
+        <div class="field phone-row"><input class="input" name="dial" placeholder="+code" aria-label="Country code" required><input class="input" name="phone" type="tel" placeholder="WhatsApp number" required aria-label="WhatsApp number"></div>
+        <div class="field"><select class="select" name="condition" required aria-label="Treatment needed" data-treatment-select></select></div>
+        <label class="upload"><span data-ico="upload"></span><span data-file-label>Upload reports (optional)</span><input type="file" name="reports" multiple accept=".pdf,image/*"></label>
+        <button class="btn btn--primary btn--block btn--large" type="submit" style="margin-top:14px">Get My Free Opinion</button>
+        <div data-privacy></div>
+      </form>
+    </div>
+  </div>
+  <div class="stats"><div class="container"><div class="stats-bar">
+    <div class="stat"><b>12,000+</b><small>Patients Helped</small></div>
+    <div class="stat"><b>50+</b><small>Partner Hospitals</small></div>
+    <div class="stat"><b>1,500+</b><small>Expert Doctors</small></div>
+    <div class="stat"><b>4.9★</b><small>225+ Google reviews</small></div>
+  </div></div></div>
+</header>
+
+<div class="proof"><div class="container">
+  <span>JCI or NABH accredited hospitals</span><span>$0 counselling fee for patients</span><span>1:1 coordinator start to finish</span><span>Patients from 80+ countries</span><span>Reply by next morning India time</span>
+</div></div>
+<div class="dest"><div class="container"><span data-flag="IN"></span><span><b>Where we work today</b> — Treatment in India (50+ accredited hospitals)</span></div></div>
+
+<section id="treatments">
+  <div class="container">
+    <div class="sec-head"><span class="kicker">Featured Treatments</span><h2>Most-requested treatments <em>&amp; costs</em></h2><p>Approximate hospital package prices in USD. Your exact quote depends on your reports.</p></div>
+    <div class="track" id="txTrack"></div>
+    <div class="search-pill"><button type="button" data-open-search>Looking for something specific? <b>Search any treatment →</b></button></div>
+  </div>
+</section>
+
+<section style="background:var(--gray-50)">
+  <div class="container">
+    <div class="sec-head"><span class="kicker">Doctors by Specialty</span><h2>Find the right <em>specialist</em></h2></div>
+    <div class="spec-grid" id="specGrid"></div>
+    <button class="btn btn--ghost more-btn" id="specMore" type="button">View more specialties ↓</button>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="sec-head"><span class="kicker">Featured Hospitals</span><h2>Accredited hospitals <em>only</em></h2></div>
+    <div class="track" id="hospTrack"></div>
+  </div>
+</section>
+
+<section style="background:var(--cream)">
+  <div class="container">
+    <div class="sec-head"><span class="kicker">Travelling From Your Country</span><h2>Visa, flights &amp; payments <em>for your country</em></h2></div>
+    <div class="country-grid" id="countryGrid"></div>
+    <p style="text-align:center;margin-top:18px"><a href="#" data-open-chat style="color:var(--ginger);font-weight:600">See all countries we serve →</a></p>
+    <div class="visa-banner">
+      <div><h3>Medical Visa to India — the step-by-step guide</h3><p>We issue your hospital invitation letter in 24–48 hours.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#" class="btn btn--outline">Read the guide →</a><a href="#" class="btn btn--primary" data-open-chat data-condition="Visa invitation letter">Get my invitation letter</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="sec-head"><span class="kicker">How We Help</span><h2>Six steps, <em>one</em> coordinator</h2></div>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:var(--ginger)">1</div><h4>Share Your Reports</h4><p>On WhatsApp or upload here.</p></div>
+      <div class="step"><div class="step-num" style="background:var(--teal)">2</div><h4>Compare Treatment Plans</h4><p>Opinions from 2–3 hospitals.</p></div>
+      <div class="step"><div class="step-num" style="background:var(--navy)">3</div><h4>Visa &amp; Travel Assistance</h4><p>Invitation letter, flights, pickup.</p></div>
+      <div class="step"><div class="step-num" style="background:var(--ginger)">4</div><h4>Hospital Care &amp; Support</h4><p>Translator and daily check-ins.</p></div>
+      <div class="step"><div class="step-num" style="background:var(--teal)">5</div><h4>Recover &amp; Rest</h4><p>Clean stays near the hospital.</p></div>
+      <div class="step"><div class="step-num" style="background:var(--navy)">6</div><h4>Ongoing Follow-Up</h4><p>Tele-consults after you fly home.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:36px"><a href="#" class="btn btn--teal" data-open-chat>Start with step 1 →</a></p>
+  </div>
+</section>
+
+<section id="trust" style="background:var(--gray-50)">
+  <div class="container">
+    <div class="sec-head"><span class="kicker">Why Patients Trust Us</span><h2>Honest guidance, <em>no cost</em> to you</h2></div>
+    <div class="trust-grid">
+      <div class="trust-card"><div class="trust-ico" style="background:rgba(242,101,34,.1);color:var(--ginger)">$0</div><h4>Free patient counselling</h4><p>Hospitals pay us. You pay the standard hospital rate.</p></div>
+      <div class="trust-card"><div class="trust-ico" style="background:rgba(14,165,160,.1);color:var(--teal)">1:1</div><h4>One counsellor, start to finish</h4><p>Same person on WhatsApp from first message to follow-up.</p></div>
+      <div class="trust-card"><div class="trust-ico" style="background:rgba(11,37,69,.08);color:var(--navy)">✓</div><h4>Accredited hospitals only</h4><p>Every partner is JCI or NABH accredited.</p></div>
+      <div class="trust-card"><div class="trust-ico" style="background:rgba(245,158,11,.12);color:var(--accent)">Rx</div><h4>Medically reviewed content</h4><p>Guides checked by practising doctors. <a href="#" style="color:var(--ginger)">Read our editorial policy →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:16px"><span class="kicker">Patient Reviews</span><h2>Families who <em>trusted</em> us</h2></div>
+    <div class="rev-head" id="revHead"></div>
+    <div class="track" id="revTrack"></div>
+    <p style="text-align:center;margin-top:14px"><a href="#" style="color:var(--ginger);font-weight:600">Read All Reviews →</a></p>
+  </div>
+</section>
+
+<section style="background:var(--gray-50)">
+  <div class="container faq-wrap">
+    <div class="sec-head"><span class="kicker">FAQ</span><h2>Common <em>questions</em></h2></div>
+    <div id="faq"></div>
+    <p style="text-align:center;margin-top:18px"><a href="#" style="color:var(--ginger);font-weight:600">See all questions →</a></p>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="container">
+    <div class="sec-head"><span class="kicker">Health &amp; Travel Insights</span><h2>Guides before you <em>decide</em></h2></div>
+    <div class="blog-grid" id="blogGrid"></div>
+    <p style="text-align:center;margin-top:28px"><a href="#" class="btn btn--ghost">Browse All Articles →</a></p>
+  </div>
+</section>
+
+<section id="cta" style="padding-top:0">
+  <div class="container">
+    <div class="cta-card">
+      <div>
+        <div class="ist-banner"><i class="ist-dot" data-ist-dot></i><span data-ist></span></div>
+        <h2>Talk to a counsellor <em>today</em></h2>
+        <div class="avatars" id="ctaAvatars" style="margin:18px 0 10px"></div>
+        <p style="color:rgba(255,255,255,.7)"><span class="stars">★★★★★</span> 4.9 from 225+ reviews</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+          <a href="#" class="btn btn--primary btn--large" data-open-chat>Chat with a counsellor — free</a>
+          <a href="#" class="btn btn--wa btn--large" data-wa data-wa-ref="prefooter">WhatsApp us</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;margin-bottom:14px">What your counsellor arranges</h4>
+        <ul class="cta-list">
+          <li>Free specialist opinions from 2–3 hospitals</li><li>Written cost estimates you can compare</li><li>Medical visa invitation letter in 24–48 hours</li><li>Airport pickup, SIM card and local transport</li><li>Interpreter for Arabic, French and more</li><li>Clean, halal-friendly stays near the hospital</li><li>Tele-follow-up with your doctor after you return</li>
+        </ul>
+        <div class="trust-pills"><span>Free service</span><span>JCI &amp; NABH</span><span>Specialist-reviewed</span><span>No obligation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div><a href="#" class="brand" style="color:#fff"><span class="brand-icon">✚</span>Fly<span>ForCure</span></a><p style="margin-top:14px">Free patient facilitation for international patients seeking treatment at accredited hospitals in India.</p></div>
+      <div><h5>Top Hospitals</h5><ul><li><a href="#">Apollo Hospitals</a></li><li><a href="#">Medanta</a></li><li><a href="#">Artemis</a></li><li><a href="#">Max Healthcare</a></li><li><a href="#">Fortis</a></li></ul></div>
+      <div><h5>Top Specialties</h5><ul><li><a href="#">Blood Cancer</a></li><li><a href="#">Bone Marrow Transplant</a></li><li><a href="#">Liver Transplant</a></li><li><a href="#">Cardiac Surgery</a></li><li><a href="#">Orthopaedics</a></li></ul></div>
+      <div><h5>Resources</h5><ul><li><a href="../design-3-cost-calculator/index.html">Cost Calculator</a></li><li><a href="#">Medical Visa Guide</a></li><li><a href="#">Payments &amp; Forex</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Partner With Us</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-badges"><span>JCI Partner Hospitals</span><span>NABH Partner Hospitals</span><span>DPDP Act 2023 Compliant</span><span>Free for Patients</span></div>
+    <div class="legal">
+      <span>© 2026 FlyForCure (legal entity name). CIN: [to be added] · Registered office: [to be added]. Non-clinical patient facilitator; we do not provide medical advice.</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="#">Disclaimer</a> · <a href="#">Editorial Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/ffc.js"></script>
+<script>
+(function () {
+  const { D, $, $$, esc, range, flag, ICON } = FFC;
+  const IMG = ['photo-1579684385127-1ef15d508118', 'photo-1551076805-e1869033e561', 'photo-1530497610245-94d3c16cda28', 'photo-1666214280557-f1b5022eb634', 'photo-1582750433449-648ed127bb54', 'photo-1559757148-5c350d0d3c56', 'photo-1532938911079-1b06ac7ceec7', 'photo-1612349317150-e413f6a5b16d'];
+  const img = (i, w = 600) => `https://images.unsplash.com/${IMG[i % IMG.length]}?w=${w}&q=70`;
+
+  // Template tokens inside static HTML
+  $$('[data-ico]').forEach((n) => { n.outerHTML = ICON[n.dataset.ico]; });
+  $$('[data-flag]').forEach((n) => { n.outerHTML = flag(n.dataset.flag, n.dataset.flag); });
+  $('[data-privacy]').innerHTML = FFC.privacyNote();
+  $('[data-country-select]').innerHTML = FFC.countryOptions();
+  $('[data-treatment-select]').innerHTML = '<option value="">Treatment needed</option>' + D.treatments.map((t) => `<option>${esc(t.name)}</option>`).join('') + '<option>Other / not sure</option>';
+
+  $('#txTrack').innerHTML = D.treatments.map((t, i) => `
+    <article class="ftx-card"><div class="ftx-img" style="background-image:url('${img(i)}')"><span class="ftx-rank">${t.rank}</span></div>
+      <div class="ftx-body"><span class="ftx-tag">${esc(t.specialty)}</span><h3>${esc(t.name)}</h3><p>${esc(t.summary)}</p>
+      <div class="ftx-price">${range(t.lo, t.hi)} <small>USD</small></div>
+      <button class="ftx-link" type="button" data-open-chat data-condition="${esc(t.name)}">Get exact quote →</button></div></article>`).join('');
+
+  $('#specGrid').innerHTML = D.specialties.map((s, i) => `<div class="spec ${i >= 9 ? 'hidden' : ''}" data-open-chat data-condition="${esc(s)}">${esc(s)} <span>→</span></div>`).join('');
+  $('#specMore').addEventListener('click', (e) => {
+    const hidden = $$('.spec.hidden');
+    if (hidden.length) { hidden.forEach((n) => { n.classList.remove('hidden'); n.dataset.wasHidden = 1; }); e.target.textContent = 'Show fewer ↑'; }
+    else { $$('.spec[data-was-hidden]').forEach((n) => n.classList.add('hidden')); e.target.textContent = 'View more specialties ↓'; }
+  });
+
+  $('#hospTrack').innerHTML = D.hospitals.map((h) => `
+    <article class="hosp-card"><span class="hosp-type">${h.type === 'network' ? 'Hospital Network' : 'Flagship Hospital'}</span>
+      <h3>${esc(h.name)}</h3>
+      <div class="hosp-meta">${h.type === 'network' ? esc(h.count) + ' · ' + esc(h.city) : h.beds + ' beds · Est. ' + h.est + ' · ' + esc(h.city)}</div>
+      <div class="badges">${h.badges.map((b) => `<span>${b}</span>`).join('')}</div>
+      <a href="#" data-open-chat data-condition="${esc(h.name)}" style="color:var(--ginger);font-weight:600;font-size:.88rem">${h.type === 'network' ? 'Explore Network →' : 'View Hospital →'}</a></article>`).join('');
+
+  $('#countryGrid').innerHTML = D.countries.slice(0, 6).map((c) => `<div class="country-card" data-open-chat data-condition="Travel from ${esc(c.name)}">${flag(c.code, c.name)}${esc(c.name)}<small>${c.visa === 'paper' ? 'Paper medical visa' : 'e-Medical visa'}</small></div>`).join('');
+
+  $('#revHead').innerHTML = `${ICON.gLogo}<b>4.9</b><span class="stars">★★★★★</span><span style="color:#70757a">Based on 225+ reviews</span>`;
+  $('#revTrack').innerHTML = D.reviews.map(FFC.reviewCard).join('');
+  FFC.renderFaqs($('#faq'), D.faqs);
+  $('#blogGrid').innerHTML = D.articles.map((a, i) => `<a class="blog-card" href="#"><div class="blog-img" style="background-image:url('${img(i + 4, 800)}')"></div><div class="blog-body"><small>${esc(a.tag)}</small><h3>${esc(a.title)}</h3><span style="color:var(--gray-500);font-size:.85rem">${a.mins} min read</span></div></a>`).join('');
+  $('#ctaAvatars').innerHTML = ['AK', 'FS', 'RM', 'NJ', 'SP'].map((a, i) => `<span style="background:${['#F26522', '#0EA5A0', '#13315C', '#D9531E', '#0C918C'][i]}">${a}</span>`).join('');
+
+  // Hero carousel with progress bar
+  const slides = $$('.slide'), texts = $$('.hero-text'), dots = $$('#heroDots button'), bar = $('#heroProgress i');
+  let cur = 0, timer, t0;
+  const DURATION = 6500;
+  function go(n) {
+    cur = n;
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === n));
+    texts.forEach((s, i) => s.classList.toggle('is-active', i === n));
+    dots.forEach((s, i) => s.classList.toggle('is-active', i === n));
+    t0 = performance.now();
+  }
+  function tick(now) {
+    const p = Math.min(1, (now - t0) / DURATION);
+    bar.style.width = (p * 100) + '%';
+    if (p >= 1) go((cur + 1) % slides.length);
+    timer = requestAnimationFrame(tick);
+  }
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  t0 = performance.now(); timer = requestAnimationFrame(tick);
+
+  // Navbar scroll shadow + language dropdown
+  const nav = $('#mainNav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+  $('#lang button').addEventListener('click', () => $('#lang').classList.toggle('open'));
+  document.addEventListener('click', (e) => { if (!e.target.closest('#lang')) $('#lang').classList.remove('open'); });
+
+  FFC.init();
+})();
+</script>
+</body>
+</html>

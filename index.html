@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyForCure — 4 Lead-Generation Website Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  body { background: var(--gray-50); }
+  header { background: var(--navy); color: #fff; padding: 56px 0 48px; }
+  header h1 { color: #fff; font-size: clamp(2rem, 4vw, 2.8rem); }
+  header p { color: rgba(255,255,255,.75); max-width: 720px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 40px 0 64px; }
+  .d { background: #fff; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+  .d:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+  .d-top { padding: 26px 26px 0; }
+  .d-num { display: inline-block; font-weight: 700; font-size: .78rem; color: var(--ginger); letter-spacing: .1em; text-transform: uppercase; }
+  .d h2 { font-size: 1.5rem; margin: 6px 0 8px; }
+  .d p { color: var(--gray-600); font-size: .92rem; }
+  .d ul { margin: 0 0 18px; padding-left: 18px; font-size: .88rem; color: var(--gray-600); }
+  .d .meta { margin-top: auto; padding: 18px 26px; border-top: 1px solid var(--gray-100); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .82rem; color: var(--gray-500); }
+  .swatch { height: 8px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="container">
+  <h1>FlyForCure — <em>4 lead-generation designs</em></h1>
+  <p>Each design uses the design system and modules from <code>ginger_healthcare_website_spec.md</code>, with a different strategy for turning a visitor into a lead. All four share the same WhatsApp links, 6-step chat intake, search modal and lead capture.</p>
+</div></header>
+<main class="container grid">
+  <a class="d" href="design-1-clinical-authority/index.html">
+    <div class="swatch" style="background:linear-gradient(90deg,var(--navy),var(--ginger))"></div>
+    <div class="d-top"><span class="d-num">Design 1</span><h2>Clinical Authority homepage</h2>
+      <p>The full Ginger-style homepage, with an opinion form placed in the hero.</p>
+      <ul><li>Hero carousel with progress bar plus an in-hero opinion form</li><li>Top 10 treatments, 33 specialties, hospital networks, country cards</li><li>6-step timeline, Google reviews, FAQ, IST-aware pre-footer CTA</li></ul></div>
+    <div class="meta"><span>Best for: brand site, SEO and organic traffic</span><b style="color:var(--ginger)">Open →</b></div>
+  </a>
+  <a class="d" href="design-2-second-opinion/index.html">
+    <div class="swatch" style="background:linear-gradient(90deg,var(--navy-deep),var(--teal))"></div>
+    <div class="d-top"><span class="d-num">Design 2</span><h2>Free Second Opinion: Blood Cancer &amp; BMT</h2>
+      <p>A disease conversion page (spec §5). The free second opinion is the main offer.</p>
+      <ul><li>Sticky sub-header with breadcrumb, price and CTA</li><li>3-step opinion form: diagnosis, reports, contact</li><li>Treatment-type price selector, doctor/hospital city filters, BMT housing, sticky FAQ box</li></ul></div>
+    <div class="meta"><span>Best for: Google Ads and high-intent oncology searches</span><b style="color:var(--ginger)">Open →</b></div>
+  </a>
+  <a class="d" href="design-3-cost-calculator/index.html">
+    <div class="swatch" style="background:linear-gradient(90deg,var(--navy),var(--teal),var(--ginger))"></div>
+    <div class="d-top"><span class="d-num">Design 3</span><h2>Cost Calculator first</h2>
+      <p>The spec §4 four-step calculator is the whole page. Visitors see the full budget without giving an email.</p>
+      <ul><li>Treatment → procedure type → travel &amp; stay → full trip budget</li><li>Visa type, flights, hotel nights and living costs by country</li><li>Send the estimate to WhatsApp, share with family abroad, shareable link</li></ul></div>
+    <div class="meta"><span>Best for: price-shopping visitors and retargeting</span><b style="color:var(--ginger)">Open →</b></div>
+  </a>
+  <a class="d" href="design-4-whatsapp-corridor/index.html">
+    <div class="swatch" style="background:linear-gradient(90deg,var(--wa-green),var(--ginger))"></div>
+    <div class="d-top"><span class="d-num">Design 4</span><h2>WhatsApp-first Sudan corridor (EN / عربي)</h2>
+      <p>A mobile-first country page built for WhatsApp and social media traffic, with an English/Arabic toggle and RTL layout.</p>
+      <ul><li>Big WhatsApp CTA plus a chat preview</li><li>Lead magnet: visa invitation letter in 24–48 hours</li><li>Paper visa, yellow fever and FRRO steps, payment and customs rules, sticky mobile action bar</li></ul></div>
+    <div class="meta"><span>Best for: Facebook/TikTok ads and diaspora referrals</span><b style="color:var(--ginger)">Open →</b></div>
+  </a>
+</main>
+</body>
+</html>

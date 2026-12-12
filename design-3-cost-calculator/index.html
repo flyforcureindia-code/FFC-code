@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-design="d3-calculator">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Treatment Cost Calculator India — Full Trip Budget, No Email Needed | FlyForCure</title>
+<meta name="description" content="Calculate the full cost of treatment in India including hospital package, visa, flights, stay and living costs. No email needed. Send the estimate to WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  body { background: var(--gray-50); }
+  .nav { height: 66px; background: var(--navy-deep); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .nav .container { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: #fff; }
+  .brand i { width: 36px; height: 36px; border-radius: 10px; background: var(--ginger); display: grid; place-items: center; font-style: normal; }
+  .brand span { color: var(--ginger); }
+  .nav .links { display: flex; gap: 22px; color: rgba(255,255,255,.75); font-size: .88rem; align-items: center; }
+  .nav .links a:hover { color: #fff; }
+
+  .hero { background: linear-gradient(180deg, var(--navy-deep), var(--navy)); color: #fff; padding: 52px 0 130px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(242,101,34,.25), transparent 65%); top: -300px; left: 50%; transform: translateX(-50%); }
+  .hero h1 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); position: relative; }
+  .hero p { color: rgba(255,255,255,.75); max-width: 640px; margin: 0 auto; position: relative; }
+  .hero .chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; position: relative; }
+  .hero .chips span { font-size: .8rem; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+
+  .calc { margin-top: -96px; position: relative; z-index: 2; background: #fff; border-radius: var(--radius-2xl); box-shadow: var(--shadow-xl); overflow: hidden; }
+  .stepper { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--gray-100); }
+  .stp { padding: 18px 12px; display: flex; align-items: center; gap: 10px; justify-content: center; font-weight: 600; color: var(--gray-400); font-size: .88rem; background: none; border: 0; cursor: pointer; position: relative; }
+  .stp:disabled { cursor: default; }
+  .stp .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--gray-100); color: var(--gray-500); font-size: .85rem; flex: 0 0 30px; }
+  .stp.is-done { color: var(--teal-dark); }
+  .stp.is-done .n { background: var(--teal); color: #fff; }
+  .stp.is-active { color: var(--navy); }
+  .stp.is-active .n { background: var(--ginger); color: #fff; }
+  .stp.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--ginger); }
+  .pane { display: none; padding: 34px; }
+  .pane.is-active { display: block; animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .pane h2 { font-size: 1.6rem; }
+  .pane-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; justify-content: space-between; }
+
+  .tx-search { position: relative; max-width: 620px; }
+  .tx-search .input { padding: 16px 18px 16px 48px; font-size: 1.05rem; border-radius: var(--radius-md); }
+  .tx-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gray-400); }
+  .tx-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; }
+  .tx-opt { text-align: left; padding: 16px; border: 2px solid var(--gray-200); border-radius: var(--radius-md); background: #fff; cursor: pointer; transition: all .2s; }
+  .tx-opt:hover { border-color: var(--ginger-light); }
+  .tx-opt.is-active { border-color: var(--ginger); background: var(--cream); }
+  .tx-opt b { display: block; color: var(--navy); }
+  .tx-opt small { color: var(--gray-500); }
+
+  .pkg { background: var(--navy); color: #fff; border-radius: var(--radius-xl); padding: 26px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin-bottom: 22px; }
+  .pkg .lbl { font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.6); }
+  .pkg .big { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; }
+  .pkg .save { text-align: right; }
+  .pkg .save b { display: block; font-size: 2rem; color: var(--teal-light); font-family: var(--font-display); }
+  .stay { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .stay span { font-size: .78rem; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
+  .variants { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .var { text-align: left; padding: 16px 16px 16px 46px; border: 2px solid var(--gray-200); border-radius: var(--radius-md); background: #fff; cursor: pointer; position: relative; }
+  .var::before { content: ''; position: absolute; left: 16px; top: 19px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--gray-300); }
+  .var.is-active { border-color: var(--teal); background: rgba(14,165,160,.05); }
+  .var.is-active::before { border-color: var(--teal); background: radial-gradient(circle, var(--teal) 45%, transparent 50%); }
+  .var b { display: block; color: var(--navy); }
+  .var small { color: var(--gray-500); }
+  .prep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+  .prep div { background: var(--gray-50); border-radius: var(--radius-md); padding: 16px; font-size: .85rem; }
+  .prep h4 { font-size: .9rem; margin-bottom: 8px; }
+  .prep ul { margin: 0; padding-left: 18px; color: var(--gray-600); }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .counter { display: flex; align-items: center; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); overflow: hidden; }
+  .counter button { width: 44px; height: 46px; border: 0; background: var(--gray-50); font-size: 1.2rem; cursor: pointer; }
+  .counter output { flex: 1; text-align: center; font-weight: 700; }
+  .seg { display: flex; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); overflow: hidden; }
+  .seg button { flex: 1; padding: 12px; border: 0; background: #fff; cursor: pointer; font-weight: 500; }
+  .seg button.is-active { background: var(--navy); color: #fff; }
+  .hotels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; }
+  .hotel { text-align: left; border: 2px solid var(--gray-200); border-radius: var(--radius-md); padding: 18px; background: #fff; cursor: pointer; }
+  .hotel.is-active { border-color: var(--ginger); background: var(--cream); }
+  .hotel b { display: block; color: var(--navy); }
+  .hotel .rate { font-family: var(--font-display); font-size: 1.5rem; color: var(--navy); font-weight: 700; }
+  .visa-note { margin-top: 14px; font-size: .85rem; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(14,165,160,.08); color: var(--teal-dark); }
+
+  .total { background: linear-gradient(120deg, var(--navy-deep), var(--navy-light)); color: #fff; border-radius: var(--radius-xl); padding: 30px; margin-bottom: 22px; }
+  .total .lbl { color: rgba(255,255,255,.65); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+  .total .big { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; }
+  .total .vs { color: rgba(255,255,255,.75); }
+  .total .vs b { color: var(--teal-light); }
+  .sum-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .sum-chips span { font-size: .78rem; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); }
+  .tables { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--gray-200); font-size: .88rem; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 12px 14px; font-weight: 600; }
+  td { padding: 11px 14px; border-top: 1px solid var(--gray-100); }
+  td:last-child { text-align: right; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  tr.grand td { background: var(--cream); font-weight: 700; font-size: 1rem; }
+  td a { color: var(--teal-dark); font-weight: 500; font-size: .8rem; }
+
+  .convert { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; margin-top: 22px; }
+  .convert-box { border: 2px solid var(--wa-green); border-radius: var(--radius-xl); padding: 24px; background: #F0FDF4; }
+  .convert-box h3 { font-family: var(--font-display); font-size: 1.4rem; }
+  .quote-box { border: 1px solid var(--gray-200); border-radius: var(--radius-xl); padding: 24px; background: #fff; }
+  .share-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .88rem; opacity: 0; transition: opacity .25s; z-index: 999; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+  .below { padding: 64px 0; }
+  .how3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .how3 div { background: #fff; border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
+  .how3 b { font-family: var(--font-display); font-size: 2rem; color: var(--ginger); }
+  footer { background: var(--navy-deep); color: rgba(255,255,255,.6); font-size: .8rem; padding: 28px 0; }
+  footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .stp .t { display: none; }
+    .grid3, .hotels, .prep, .tables, .convert, .how3 { grid-template-columns: 1fr; }
+    .pkg { grid-template-columns: 1fr; }
+    .pkg .save { text-align: left; }
+    .pane { padding: 22px; }
+    .nav .links a:not(.btn) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="container">
+  <a href="#" class="brand"><i>✚</i>Fly<span>ForCure</span></a>
+  <div class="links"><a href="../design-1-clinical-authority/index.html">Home</a><a href="#how">How it works</a><a href="#" data-open-chat>Talk to a counsellor</a>
+    <a href="#" class="btn btn--wa" style="padding:9px 16px" data-wa data-wa-ref="nav">WhatsApp</a></div>
+</div></nav>
+
+<header class="hero"><div class="container">
+  <h1>Medical Tourism <em>Cost Calculator</em></h1>
+  <p>See the full trip budget, hospital package plus visa, flights, stay and daily costs, in under a minute. No email needed.</p>
+  <div class="chips"><span>✓ No sign-up to see results</span><span>✓ Prices from JCI &amp; NABH hospitals</span><span>✓ Send to WhatsApp in 1 click</span></div>
+</div></header>
+
+<main class="container">
+  <div class="calc" id="calc">
+    <div class="stepper" role="tablist">
+      <button class="stp is-active" data-go="0" type="button"><span class="n">1</span><span class="t">Select Treatment</span></button>
+      <button class="stp" data-go="1" type="button" disabled><span class="n">2</span><span class="t">Procedure &amp; Package</span></button>
+      <button class="stp" data-go="2" type="button" disabled><span class="n">3</span><span class="t">Travel &amp; Stay</span></button>
+      <button class="stp" data-go="3" type="button" disabled><span class="n">4</span><span class="t">Your Trip Budget</span></button>
+    </div>
+
+    <section class="pane is-active" data-pane="0">
+      <h2>Which treatment do you need?</h2>
+      <div class="tx-search"><span data-ico="search"></span><input class="input" id="txSearch" type="search" placeholder="e.g. Blood Cancer, BMT, CABG, Knee Replacement…" aria-label="Search treatment"></div>
+      <div class="tx-list" id="txList"></div>
+    </section>
+
+    <section class="pane" data-pane="1">
+      <div class="pkg" id="pkg"></div>
+      <h3>Choose the procedure type</h3>
+      <div class="variants" id="variants"></div>
+      <div class="prep">
+        <div><h4>Pre-admission investigations</h4><ul><li>Blood work, imaging and specialist review</li><li>Typically $1,000 – $1,500+</li></ul></div>
+        <div><h4>Reports required</h4><ul><li>Latest diagnosis / biopsy report</li><li>Recent scans (CT, MRI, PET-CT)</li><li>Current medication list</li></ul></div>
+        <div><h4>Included in hospital package</h4><ul><li>Surgeon / physician fees</li><li>Room, nursing and standard drugs</li><li>Routine tests during stay</li></ul></div>
+      </div>
+      <div class="pane-actions">
+        <button class="btn btn--ghost" type="button" data-back>← Change treatment</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn--ghost" type="button" data-open-chat id="talkVariant">Talk to a Counsellor</button><button class="btn btn--teal" type="button" data-step="2">Calculate Approximate Total Expenses →</button></div>
+      </div>
+    </section>
+
+    <section class="pane" data-pane="2">
+      <h2>Travel, visa &amp; stay</h2>
+      <div class="grid3">
+        <div class="field"><label for="cCountry">Travelling from</label><select class="select" id="cCountry"></select></div>
+        <div class="field"><label>Number of travellers</label><div class="counter"><button type="button" data-tr="-1" aria-label="Fewer">−</button><output id="trOut">2</output><button type="button" data-tr="1" aria-label="More">+</button></div><small style="color:var(--gray-500)">Patient + up to 3 attendants</small></div>
+        <div class="field"><label for="cCity">Treatment city in India</label><select class="select" id="cCity"></select></div>
+        <div class="field"><label for="cDate">Tentative travel date</label><input class="input" type="date" id="cDate"></div>
+        <div class="field"><label>Estimated return date</label><input class="input" id="cReturn" readonly></div>
+        <div class="field"><label>Flight class</label><div class="seg" id="cClass"><button type="button" class="is-active" data-v="economy">Economy</button><button type="button" data-v="business">Business</button></div></div>
+      </div>
+      <div class="visa-note" id="visaNote"></div>
+      <h3 style="margin-top:24px">Where would you like to stay?</h3>
+      <div class="hotels" id="hotels"></div>
+      <div class="pane-actions">
+        <button class="btn btn--ghost" type="button" data-step="1">← Back</button>
+        <button class="btn btn--primary btn--large" type="button" data-step="3">Show My Full Trip Budget →</button>
+      </div>
+    </section>
+
+    <section class="pane" data-pane="3">
+      <div class="total" id="total"></div>
+      <div class="tables" id="tables"></div>
+      <div class="disclaimer" style="margin-top:18px"><b>Not included, billed on actuals:</b> targeted drugs and immunotherapy, HLA typing, unrelated donor registry fees, extra ICU days, and treatment of complications. Figures are approximate and for planning only. Your personalised quote from the hospital is the final word.</div>
+      <div class="convert">
+        <div class="convert-box">
+          <h3>Send this full estimate to WhatsApp</h3>
+          <p style="margin-bottom:14px">One click sends the breakdown to a counsellor. Reply with your reports and get exact quotes from 2–3 hospitals within 48 hours.</p>
+          <a class="btn btn--wa btn--large btn--block" id="waEstimate" target="_blank" rel="noopener">Send Estimate &amp; Get Exact Quote</a>
+          <div class="share-row">
+            <button class="btn btn--ghost" type="button" id="shareFamily" style="flex:1">Share with family abroad</button>
+            <button class="btn btn--ghost" type="button" id="copyLink" style="flex:1">Copy estimate link</button>
+          </div>
+        </div>
+        <div class="quote-box">
+          <h3 style="font-size:1.15rem">Prefer we contact you?</h3>
+          <form data-lead-form="d3-calculator-quote" novalidate id="quoteForm">
+            <div class="field"><input class="input" name="name" placeholder="Patient’s full name" required aria-label="Name"></div>
+            <div class="field phone-row"><input class="input" name="dial" placeholder="+code" required aria-label="Country code" id="qDial"><input class="input" name="phone" type="tel" placeholder="WhatsApp number" required aria-label="WhatsApp number"></div>
+            <label class="upload"><span data-ico="upload"></span><span data-file-label>Upload reports (optional)</span><input type="file" name="reports" multiple accept=".pdf,image/*"></label>
+            <button class="btn btn--primary btn--block" type="submit" style="margin-top:12px">Get My Personalised Quote</button>
+            <div data-privacy></div>
+          </form>
+        </div>
+      </div>
+      <div class="pane-actions"><button class="btn btn--ghost" type="button" data-step="2">← Adjust travel details</button><button class="btn btn--ghost" type="button" data-step="0">Start a new estimate</button></div>
+    </section>
+  </div>
+</main>
+
+<section class="below" id="how"><div class="container">
+  <h2 style="text-align:center">From estimate to <em>exact quote</em></h2>
+  <div class="how3" style="margin-top:28px">
+    <div><b>1</b><h4>Send the estimate</h4><p>Your counsellor sees the treatment, travellers and budget you chose.</p></div>
+    <div><b>2</b><h4>Share your reports</h4><p>Specialists at 2–3 hospitals review them for free.</p></div>
+    <div><b>3</b><h4>Compare written quotes</h4><p>Choose a hospital. We handle the visa letter, pickup and stay.</p></div>
+  </div>
+  <div style="margin-top:44px;display:flex;gap:16px;overflow-x:auto;padding-bottom:10px" id="revTrack"></div>
+</div></section>
+
+<footer><div class="container">
+  <span>© 2026 FlyForCure. Non-clinical patient facilitator. Estimates are indicative and not medical advice.</span>
+  <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Disclaimer</a></span>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/ffc.js"></script>
+<script>
+(function () {
+  const { D, $, $$, esc, range, usd, ICON, HOTELS } = FFC;
+  $$('[data-ico]').forEach((n) => { n.outerHTML = ICON[n.dataset.ico]; });
+  $('[data-privacy]').innerHTML = FFC.privacyNote();
+
+  const q = new URLSearchParams(location.search);
+  const S = {
+    treatment: q.get('t') && FFC.treatment(q.get('t')) ? q.get('t') : null,
+    variant: q.get('v'),
+    country: q.get('c') && FFC.country(q.get('c')) ? q.get('c') : 'SD',
+    travellers: Math.max(1, Math.min(4, +q.get('n') || 2)),
+    city: D.cities.includes(q.get('city')) ? q.get('city') : D.cities[0],
+    flightClass: q.get('fc') === 'business' ? 'business' : 'economy',
+    hotel: HOTELS.some((h) => h.id === q.get('h')) ? q.get('h') : 'mid',
+    date: q.get('d') || new Date(Date.now() + 21 * 864e5).toISOString().slice(0, 10)
+  };
+  let step = 0, maxStep = 0;
+
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+  function shareUrl() {
+    const p = new URLSearchParams({ t: S.treatment, v: S.variant, c: S.country, n: S.travellers, city: S.city, fc: S.flightClass, h: S.hotel, d: S.date, step: 4 });
+    return location.origin + location.pathname + '?' + p.toString();
+  }
+
+  function go(n) {
+    if (n > 0 && !S.treatment) return;
+    step = n; maxStep = Math.max(maxStep, n);
+    $$('.pane').forEach((p) => p.classList.toggle('is-active', +p.dataset.pane === n));
+    $$('.stp').forEach((s, i) => { s.classList.toggle('is-active', i === n); s.classList.toggle('is-done', i < n); s.disabled = i > maxStep; });
+    if (n === 1) drawPackage();
+    if (n === 2) drawTravel();
+    if (n === 3) drawBudget();
+    $('#calc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Step 1
+  function drawList() {
+    const term = $('#txSearch').value.trim().toLowerCase();
+    $('#txList').innerHTML = D.treatments.filter((t) => !term || (t.name + ' ' + t.specialty + ' ' + t.variants.map((v) => v.name).join(' ')).toLowerCase().includes(term))
+      .map((t) => `<button type="button" class="tx-opt ${S.treatment === t.id ? 'is-active' : ''}" data-t="${t.id}"><b>${esc(t.name)}</b><small>${esc(t.specialty)} · from ${usd(t.lo)}</small></button>`).join('')
+      || `<p>No match. <a href="#" data-open-chat style="color:var(--ginger);font-weight:600">Ask a counsellor for a quote →</a></p>`;
+  }
+  $('#txSearch').addEventListener('input', drawList);
+  $('#txList').addEventListener('click', (e) => {
+    const b = e.target.closest('.tx-opt'); if (!b) return;
+    if (S.treatment !== b.dataset.t) S.variant = null;
+    S.treatment = b.dataset.t; maxStep = 1; go(1);
+  });
+
+  // Step 2
+  function drawPackage() {
+    const t = FFC.treatment(S.treatment);
+    if (!t.variants.some((v) => v.id === S.variant)) S.variant = t.variants[0].id;
+    const v = t.variants.find((x) => x.id === S.variant);
+    const days = v.pre + v.hosp + v.post;
+    $('#pkg').innerHTML = `<div><div class="lbl">Approximate hospital package cost · ${esc(t.name)}</div><div class="big">${range(v.lo, v.hi)}</div>
+      <div class="stay"><span>~${v.pre} pre-procedure days</span><span>~${v.hosp} hospitalisation days</span><span>~${v.post} post-op stay</span><span>Total ~${days} days · ${days - v.hosp} hotel nights</span></div></div>
+      <div class="save"><span class="lbl">vs. USA / UK</span><b>~${Math.round((1 - v.hi / t.west) * 100)}% less</b><small style="color:rgba(255,255,255,.6)">US avg ~${usd(t.west)}</small></div>`;
+    $('#variants').innerHTML = t.variants.map((x) => `<button type="button" class="var ${x.id === S.variant ? 'is-active' : ''}" data-v="${x.id}"><b>${esc(x.name)}</b><small>${range(x.lo, x.hi)} · ~${x.pre + x.hosp + x.post} days</small></button>`).join('');
+    $('#talkVariant').dataset.condition = t.name + ' — ' + v.name;
+  }
+  $('#variants').addEventListener('click', (e) => { const b = e.target.closest('.var'); if (!b) return; S.variant = b.dataset.v; drawPackage(); });
+
+  // Step 3
+  $('#cCountry').innerHTML = D.countries.map((c) => `<option value="${c.code}">${esc(c.name)}</option>`).join('');
+  $('#cCity').innerHTML = D.cities.map((c) => `<option>${c}</option>`).join('');
+  function returnDate() {
+    const e = FFC.estimate(S);
+    const d = new Date(S.date); if (isNaN(d)) return '';
+    d.setDate(d.getDate() + e.days);
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ' (~' + e.days + ' days)';
+  }
+  function drawTravel() {
+    $('#cCountry').value = S.country; $('#cCity').value = S.city; $('#cDate').value = S.date; $('#trOut').textContent = S.travellers;
+    $$('#cClass button').forEach((b) => b.classList.toggle('is-active', b.dataset.v === S.flightClass));
+    const c = FFC.country(S.country);
+    $('#visaNote').innerHTML = c.visa === 'paper'
+      ? `${FFC.flag(c.code, c.name)} <b>${esc(c.name)}:</b> paper Medical Visa through the Indian embassy. We send your hospital invitation letter in 24–48 hours. Typical route: ${esc(c.via)}.`
+      : `${FFC.flag(c.code, c.name)} <b>${esc(c.name)}:</b> eligible for the e-Medical Visa online. We send your hospital invitation letter in 24–48 hours. Typical route: ${esc(c.via)}.`;
+    $('#cReturn').value = returnDate();
+    const e = FFC.estimate(S);
+    $('#hotels').innerHTML = HOTELS.map((h) => `<button type="button" class="hotel ${h.id === S.hotel ? 'is-active' : ''}" data-h="${h.id}"><b>${esc(h.name)}</b><span class="rate">$${h.rate}</span><small style="color:var(--gray-500)"> / night · ~${usd(h.rate * e.hotelNights)} for ${e.hotelNights} nights</small></button>`).join('');
+  }
+  $('#cCountry').addEventListener('change', (e) => { S.country = e.target.value; drawTravel(); });
+  $('#cCity').addEventListener('change', (e) => { S.city = e.target.value; });
+  $('#cDate').addEventListener('change', (e) => { S.date = e.target.value; $('#cReturn').value = returnDate(); });
+  $$('[data-tr]').forEach((b) => b.addEventListener('click', () => { S.travellers = Math.max(1, Math.min(4, S.travellers + +b.dataset.tr)); drawTravel(); }));
+  $('#cClass').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.flightClass = b.dataset.v; drawTravel(); } });
+  $('#hotels').addEventListener('click', (e) => { const b = e.target.closest('.hotel'); if (b) { S.hotel = b.dataset.h; drawTravel(); } });
+
+  // Step 4
+  function drawBudget() {
+    const e = FFC.estimate(S);
+    $('#total').innerHTML = `<div class="lbl">Total approximate trip budget</div><div class="big">${range(e.lo, e.hi)}</div>
+      <div class="vs">Treatment alone in the US averages ~${usd(e.west)}. Your <b>entire trip</b> costs about <b>${Math.round((1 - e.hi / e.west) * 100)}% less</b>.</div>
+      <div class="sum-chips"><span>${esc(e.t.name)}</span><span>${esc(e.v.name)}</span><span>From ${esc(e.c.name)}</span><span>${e.travellers} traveller${e.travellers > 1 ? 's' : ''}</span><span>${esc(S.city)}</span><span>~${e.days} days</span><span>${esc(e.hotel.name)}</span></div>`;
+    const flightQ = encodeURIComponent('flights to ' + S.city.replace(' NCR', '') + ' from ' + e.c.name);
+    $('#tables').innerHTML = `
+      <table><thead><tr><th colspan="2">1. Treatment Cost</th></tr></thead><tbody>
+        <tr><td>${esc(e.v.name)} package</td><td>${range(e.v.lo, e.v.hi)}</td></tr>
+        <tr><td>Pre-op workup &amp; investigations</td><td>${range(e.preop[0], e.preop[1])}</td></tr>
+        <tr class="grand"><td>Treatment subtotal</td><td>${range(e.v.lo + e.preop[0], e.v.hi + e.preop[1])}</td></tr></tbody></table>
+      <table><thead><tr><th colspan="2">2. Additional Expenses</th></tr></thead><tbody>
+        <tr><td>${e.c.visa === 'paper' ? 'Paper Medical Visa' : 'e-Medical Visa'} × ${e.travellers}</td><td>${usd(e.visa)}</td></tr>
+        <tr><td>Return flights (${S.flightClass}) × ${e.travellers} <br><a href="https://www.google.com/travel/flights?q=${flightQ}" target="_blank" rel="noopener">Check live fares ↗</a></td><td>${range(e.flights[0], e.flights[1])}</td></tr>
+        <tr><td>${esc(e.hotel.name)} · ${e.hotelNights} nights</td><td>${range(e.lodging[0], e.lodging[1])}</td></tr>
+        <tr><td>Meals, SIM &amp; local transport</td><td>${range(e.living[0], e.living[1])}</td></tr>
+        <tr class="grand"><td>Additional subtotal</td><td>${range(e.lo - e.v.lo - e.preop[0], e.hi - e.v.hi - e.preop[1])}</td></tr></tbody></table>
+      <table style="grid-column:1/-1"><thead><tr><th colspan="2">3. Grand Total</th></tr></thead><tbody>
+        <tr class="grand"><td>Realistic all-in budget</td><td>${range(e.lo, e.hi)}</td></tr></tbody></table>`;
+    const msg = FFC.estimateText(e) + '\nEstimate link: ' + shareUrl();
+    $('#waEstimate').href = FFC.waLink(msg, 'calc-' + e.t.id + '-' + e.c.code);
+    $('#waEstimate').innerHTML = ICON.wa + ' Send Estimate &amp; Get Exact Quote';
+    $('#quoteForm').dataset.extra = JSON.stringify({ condition: e.t.name + ' — ' + e.v.name, country: e.c.code, estimate: { lo: e.lo, hi: e.hi, travellers: e.travellers, city: S.city, hotel: e.hotel.id, date: S.date } });
+    const qd = $('#qDial'); if (qd && !qd.value) qd.value = '+' + (FFC.DIAL[e.c.code] || '');
+    history.replaceState(null, '', shareUrl().replace(location.origin, ''));
+  }
+  $('#copyLink').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(shareUrl()); toast('Estimate link copied'); } catch (e) { prompt('Copy this link', shareUrl()); }
+  });
+  $('#shareFamily').addEventListener('click', async () => {
+    const e = FFC.estimate(S);
+    const text = 'Treatment estimate for ' + e.t.name + ' in India: ' + range(e.lo, e.hi) + ' all-in.';
+    if (navigator.share) { try { await navigator.share({ title: 'Treatment estimate', text, url: shareUrl() }); } catch (err) { /* cancelled */ } }
+    else { window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + shareUrl()), '_blank', 'noopener'); }
+  });
+
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest('[data-step]'); if (s) go(+s.dataset.step);
+    const g = e.target.closest('[data-go]'); if (g && !g.disabled) go(+g.dataset.go);
+    if (e.target.closest('[data-back]')) go(0);
+  });
+
+  $('#revTrack').innerHTML = D.reviews.map(FFC.reviewCard).join('');
+  drawList();
+  // Deep links: ?t=blood-cancer opens step 2; ?step=4 opens the budget directly
+  if (S.treatment) { const target = Math.min(3, Math.max(1, (+q.get('step') || 2) - 1)); maxStep = target; go(target); window.scrollTo(0, 0); }
+  FFC.init();
+})();
+</script>
+</body>
+</html>
